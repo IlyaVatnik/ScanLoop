@@ -15,8 +15,8 @@ from sys import stdout
 
 from PyQt5.QtCore import QObject, pyqtSignal     
 
-__version__='2.2'
-__date__='2025.02.18'
+__version__='2.3'
+__date__='2026.05.21'
 
 # class Wave:
 #     def __init__(self, datA, xinC):
@@ -241,7 +241,9 @@ class Scope(QObject):
             if channel:
 #                Test=self.get_y_data(enum+1)
                 self.set_wfm_source(enum+1)
-                data,x_inc,x_0=self.query_wave_fast()
+                data=[0]
+                while len(data)<2:
+                    data,x_inc,x_0=self.query_wave_fast()
                 Y.append(data)
                 channel_numbers.append(enum+1)
                 # print(enum,len(data),x_inc,x_0)
