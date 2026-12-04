@@ -15,3 +15,5 @@ Parameters.txt
 /build
 /Scanloop exe
 /dist
+/Logs
+/venv
